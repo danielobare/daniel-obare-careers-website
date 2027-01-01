@@ -23,7 +23,7 @@
         <br>
       </div>
       <div class="col" style="margin-top: 35px">
-        <a href="/apply/{{ job['id'] }}" class="btn btn-outline-primary" role="button">Apply</a>
+        <a href="{{ url_for('apply_to_job', job_id=job['id']) }}" class="btn btn-outline-primary" role="button">Apply</a>
         <br>
       </div>
     </div>

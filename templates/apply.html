@@ -53,6 +53,9 @@
 <body>
     <div class="form-container">
         <h1>Apply for Job: {{ job_title }}</h1>
+        {% if error %}
+        <p style="color:#b42318;">{{ error }}</p>
+        {% endif %}
         <form method="POST" enctype="multipart/form-data">
             <label for="name">Full Name:</label>
             <input type="text" id="name" name="name" required>

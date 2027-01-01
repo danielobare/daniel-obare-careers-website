@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .thank-you-container {
+      background-color: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 420px;
+    }
+    h1 { color: #007BFF; }
+  </style>
+</head>
+<body>
+  <div class="thank-you-container">
+    <h1 id="thanks">Thank you</h1>
+    <p id="detail">Your application has been received.</p>
+    <p>This GitHub Pages demo confirms the form in your browser. It does not store the resume.</p>
+    <p><a href="index.html">Back to open roles</a></p>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    const role = params.get('role');
+    if (name) {
+      document.getElementById('thanks').textContent = 'Thank You, ' + name + '!';
+    }
+    if (role) {
+      document.getElementById('detail').textContent = 'Your application for ' + role + ' has been received. We will review it and get back to you shortly.';
+    }
+  </script>
+</body>
+</html>
