@@ -1,88 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apply for Job</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f8ff;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .form-container {
-            background-color: white;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            width: 400px;
-        }
-        h1 {
-            color: #007BFF;
-            text-align: center;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        input, textarea, button {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-        }
-        button {
-            background-color: #007BFF;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply for {{ job_title }} | Coddcore</title>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("coddcore-theme");
+      document.documentElement.dataset.theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='coddcore.css') }}">
 </head>
 <body>
-    <div class="form-container">
-        <h1>Apply for Job: {{ job_title }}</h1>
-        {% if error %}
-        <p style="color:#b42318;">{{ error }}</p>
-        {% endif %}
-        <form method="POST" enctype="multipart/form-data">
-            <label for="name">Full Name:</label>
-            <input type="text" id="name" name="name" required>
+  {% include 'nav.html' %}
+  <main class="page">
+    <p class="eyebrow">Application</p>
+    <h1>Apply for {{ job_title }}</h1>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    <form class="panel" method="POST" enctype="multipart/form-data">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
 
-            <label for="phone">Phone:</label>
-            <input type="tel" id="phone" name="phone" required>
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" required>
 
-            <label for="address">Address:</label>
-            <textarea id="address" name="address" rows="2"></textarea>
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="2"></textarea>
 
-            <label for="linkedin">LinkedIn Profile:</label>
-            <input type="url" id="linkedin" name="linkedin">
+      <label for="linkedin">LinkedIn Profile</label>
+      <input type="url" id="linkedin" name="linkedin">
 
-            <label for="portfolio">Portfolio Link:</label>
-            <input type="url" id="portfolio" name="portfolio">
+      <label for="portfolio">Portfolio Link</label>
+      <input type="url" id="portfolio" name="portfolio">
 
-            <label for="cover_letter">Cover Letter:</label>
-            <textarea id="cover_letter" name="cover_letter" rows="3"></textarea>
+      <label for="cover_letter">Cover Letter</label>
+      <textarea id="cover_letter" name="cover_letter" rows="3"></textarea>
 
-            <label for="resume">Resume:</label>
-            <input type="file" id="resume" name="resume" required>
+      <label for="resume">Resume</label>
+      <input type="file" id="resume" name="resume" required>
 
-            <button type="submit">Submit Application</button>
-        </form>
-    </div>
+      <p style="margin-top:18px"><button class="button" type="submit">Submit Application</button></p>
+    </form>
+  </main>
+  {% include 'footer.html' %}
 </body>
 </html>

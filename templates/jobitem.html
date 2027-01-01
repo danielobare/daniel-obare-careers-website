@@ -1,31 +1,10 @@
-<div style="margin-bottom: auto; padding-bottom: auto; margin-left: auto; margin-right: auto" class="border-bottom row">
-  <div>
-    <div>
-      <div>
-        <br>
-        <h4 margin-bottom: 4px style="color:rgb(120,120,120)">
-          {{job['title']}}
-        </h4>
-        <p>
-          <b>Location: </b>{{job['location']}}
-        </p>
-        <p>
-            {% if job['salary'] %}
-                <b>Salary: </b>{{ job['currency'] }} {{ job['salary'] }}
-            {% endif %}
-        </p>
-        <p>
-          <b>Description: </b><br>{{job['responsibilities']}}
-        </p>
-        <p>
-          <b>Requirements: </b><br>{{job['requirements']}}
-        </p>
-        <br>
-      </div>
-      <div class="col" style="margin-top: 35px">
-        <a href="{{ url_for('apply_to_job', job_id=job['id']) }}" class="btn btn-outline-primary" role="button">Apply</a>
-        <br>
-      </div>
-    </div>
-  </div>
-</div>
+<article class="job">
+  <h3>{{ job['title'] }}</h3>
+  <p><strong>Location:</strong> {{ job['location'] }}</p>
+  {% if job['salary'] %}
+    <p><strong>Salary:</strong> {{ job['currency'] }} {{ job['salary'] }}</p>
+  {% endif %}
+  <p><strong>Description:</strong><br>{{ job['responsibilities'] }}</p>
+  <p><strong>Requirements:</strong><br>{{ job['requirements'] }}</p>
+  <a class="button" href="{{ url_for('apply_to_job', job_id=job['id']) }}">Apply</a>
+</article>

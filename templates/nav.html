@@ -1,11 +1,11 @@
-<div class="container shadow-sm fixed-top bg-white">
-  <header class="d-flex justify-content-center py-3">
-    <ul class="nav nav-pills">
-      <li class="nav-item"><a href="#" class="nav-link active" aria-current="page">Home</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Engineering</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Culture</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Corporate</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">About</a></li>
-    </ul>
-  </header>
-</div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+    <nav aria-label="Careers">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('home') }}#positions">Open roles</a>
+      <a href="https://coddcore.com/blog/daniel-obare-careers-website">Journal</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">◐</button>
+  </div>
+</header>

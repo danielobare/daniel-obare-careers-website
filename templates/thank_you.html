@@ -1,39 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thank You</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f8ff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .thank-you-container {
-            background-color: white;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            text-align: center;
-        }
-        h1 {
-            color: #007BFF;
-        }
-        p {
-            margin-top: 10px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | Coddcore</title>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("coddcore-theme");
+      document.documentElement.dataset.theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='coddcore.css') }}">
 </head>
 <body>
-    <div class="thank-you-container">
-        <h1>Thank You, {{ name }}!</h1>
-        <p>Your application{% if job_title %} for {{ job_title }}{% endif %} has been received. We will review it and get back to you shortly.</p>
-        <p><a href="{{ url_for('home') }}">Back to open roles</a></p>
-    </div>
+  {% include 'nav.html' %}
+  <main class="page">
+    <p class="eyebrow">Application</p>
+    <h1>Thank You, {{ name }}!</h1>
+    <p class="lede">Your application{% if job_title %} for {{ job_title }}{% endif %} has been received. We will review it and get back to you shortly.</p>
+    <p><a class="button" href="{{ url_for('home') }}">Back to open roles</a></p>
+  </main>
+  {% include 'footer.html' %}
 </body>
 </html>
