@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | Coddcore</title>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("coddcore-theme");
+      document.documentElement.dataset.theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="coddcore.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <nav aria-label="Careers">
+        <a href="index.html">Home</a>
+        <a href="index.html#positions">Open roles</a>
+        <a href="https://coddcore.com/blog/daniel-obare-careers-website">Journal</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">◐</button>
+    </div>
+  </header>
+  <main class="page">
+    <p class="eyebrow">Application</p>
+    <h1 id="thanks">Thank you</h1>
+    <p class="lede" id="detail">Your application has been received.</p>
+    <p class="note">This GitHub Pages demo confirms the form in your browser. It does not store the resume.</p>
+    <p style="margin-top:18px"><a class="button" href="index.html">Back to open roles</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <p>© 2027 Coddcore. Building Solutions.</p>
+      <a href="mailto:hello@coddcore.com">hello@coddcore.com</a>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    const role = params.get('role');
+    if (name) {
+      document.getElementById('thanks').textContent = 'Thank You, ' + name + '!';
+    }
+    if (role) {
+      document.getElementById('detail').textContent = 'Your application for ' + role + ' has been received. We will review it and get back to you shortly.';
+    }
+  </script>
+</body>
+</html>

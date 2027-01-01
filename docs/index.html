@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>danielobare Careers | Coddcore</title>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("coddcore-theme");
+      document.documentElement.dataset.theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="coddcore.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <nav aria-label="Careers">
+        <a href="index.html">Home</a>
+        <a href="#positions">Open roles</a>
+        <a href="https://coddcore.com/blog/daniel-obare-careers-website">Journal</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">◐</button>
+    </div>
+  </header>
+  <main class="page">
+    <p class="eyebrow">Careers</p>
+    <h1>danielobare Careers</h1>
+    <p class="lede">Open roles from the careers project described on Coddcore. This GitHub Pages demo keeps the listings public.</p>
+    <img src="banner.jpg" class="banner" alt="Office facade">
+    <div class="about">
+      <p>K3labs, founded in 2010 by CEO Daniel Obare Nyakundi, is a technology company based in Nairobi, Kenya, with a presence in Geneva, Switzerland.</p>
+      <p>The team works on software, cloud, and data systems.</p>
+      <p>Applying here confirms the form in your browser. To store applications, run the Flask app in this repository.</p>
+    </div>
+    <h2 id="positions">Open Positions</h2>
+    <div id="jobs">Loading open roles…</div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <p>© 2027 Coddcore. Building Solutions.</p>
+      <a href="mailto:hello@coddcore.com">hello@coddcore.com</a>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+  <script>
+    fetch('jobs.json')
+      .then((response) => response.json())
+      .then((jobs) => {
+        const list = document.getElementById('jobs');
+        list.innerHTML = jobs.map((job) => `
+          <article class="job">
+            <h3>${job.title}</h3>
+            <p><strong>Location:</strong> ${job.location}</p>
+            <p><strong>Salary:</strong> ${job.currency} ${Number(job.salary).toLocaleString()}</p>
+            <p><strong>Description:</strong><br>${job.responsibilities}</p>
+            <p><strong>Requirements:</strong><br>${job.requirements}</p>
+            <a class="button" href="apply.html?id=${job.id}">Apply</a>
+          </article>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('jobs').textContent = 'Open roles could not be loaded.';
+      });
+  </script>
+</body>
+</html>

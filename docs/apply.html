@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply for a role | Coddcore</title>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("coddcore-theme");
+      document.documentElement.dataset.theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="coddcore.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <nav aria-label="Careers">
+        <a href="index.html">Home</a>
+        <a href="index.html#positions">Open roles</a>
+        <a href="https://coddcore.com/blog/daniel-obare-careers-website">Journal</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">◐</button>
+    </div>
+  </header>
+  <main class="page">
+    <p class="eyebrow">Application</p>
+    <h1 id="heading">Apply for a role</h1>
+    <p class="error" id="error" hidden></p>
+    <form class="panel" id="apply-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone">
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="2"></textarea>
+      <label for="linkedin">LinkedIn Profile</label>
+      <input type="url" id="linkedin" name="linkedin">
+      <label for="portfolio">Portfolio Link</label>
+      <input type="url" id="portfolio" name="portfolio">
+      <label for="cover_letter">Cover Letter</label>
+      <textarea id="cover_letter" name="cover_letter" rows="3"></textarea>
+      <label for="resume">Resume</label>
+      <input type="file" id="resume" name="resume">
+      <p style="margin-top:18px"><button class="button" type="submit">Submit Application</button></p>
+    </form>
+    <p><a class="text-link" href="index.html">Back to open roles</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <p>© 2027 Coddcore. Building Solutions.</p>
+      <a href="mailto:hello@coddcore.com">hello@coddcore.com</a>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const jobId = Number(params.get('id'));
+    const heading = document.getElementById('heading');
+    const error = document.getElementById('error');
+    fetch('jobs.json')
+      .then((response) => response.json())
+      .then((jobs) => {
+        const job = jobs.find((item) => item.id === jobId);
+        if (!job) {
+          heading.textContent = 'That role is not open';
+          document.getElementById('apply-form').hidden = true;
+          return;
+        }
+        heading.textContent = 'Apply for ' + job.title;
+        document.title = 'Apply for ' + job.title + ' | Coddcore';
+        document.getElementById('apply-form').addEventListener('submit', (event) => {
+          event.preventDefault();
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          if (!name || !email) {
+            error.hidden = false;
+            error.textContent = 'Name and email are required.';
+            return;
+          }
+          const target = new URL('thank-you.html', window.location.href);
+          target.searchParams.set('name', name);
+          target.searchParams.set('role', job.title);
+          window.location.href = target.href;
+        });
+      })
+      .catch(() => {
+        error.hidden = false;
+        error.textContent = 'Open roles could not be loaded.';
+      });
+  </script>
+</body>
+</html>
