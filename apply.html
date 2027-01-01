@@ -1,51 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apply for Job</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f8ff;
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-    .form-container {
-      background-color: white;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      width: min(420px, 100%);
-    }
-    h1 { color: #007BFF; text-align: center; font-size: 1.4rem; }
-    label { display: block; margin-bottom: 8px; font-weight: bold; }
-    input, textarea, button {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 15px;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      box-sizing: border-box;
-    }
-    button {
-      background-color: #007BFF;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .error { color: #b42318; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply for a role | Coddcore</title>
+  <script>
+    (() => {
+      const stored = localStorage.getItem("coddcore-theme");
+      document.documentElement.dataset.theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="coddcore.css">
 </head>
 <body>
-  <div class="form-container">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <nav aria-label="Careers">
+        <a href="index.html">Home</a>
+        <a href="index.html#positions">Open roles</a>
+        <a href="https://coddcore.com/blog/daniel-obare-careers-website">Journal</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">◐</button>
+    </div>
+  </header>
+  <main class="page">
+    <p class="eyebrow">Application</p>
     <h1 id="heading">Apply for a role</h1>
     <p class="error" id="error" hidden></p>
-    <form id="apply-form">
+    <form class="panel" id="apply-form">
       <label for="name">Full Name</label>
       <input type="text" id="name" name="name" required>
       <label for="email">Email</label>
@@ -62,10 +51,18 @@
       <textarea id="cover_letter" name="cover_letter" rows="3"></textarea>
       <label for="resume">Resume</label>
       <input type="file" id="resume" name="resume">
-      <button type="submit">Submit Application</button>
+      <p style="margin-top:18px"><button class="button" type="submit">Submit Application</button></p>
     </form>
-    <p><a href="index.html">Back to open roles</a></p>
-  </div>
+    <p><a class="text-link" href="index.html">Back to open roles</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="https://coddcore.com"><span class="brand-chip" aria-hidden="true"></span>coddcore</a>
+      <p>© 2027 Coddcore. Building Solutions.</p>
+      <a href="mailto:hello@coddcore.com">hello@coddcore.com</a>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
     const jobId = Number(params.get('id'));
@@ -80,7 +77,8 @@
           document.getElementById('apply-form').hidden = true;
           return;
         }
-        heading.textContent = 'Apply for Job: ' + job.title;
+        heading.textContent = 'Apply for ' + job.title;
+        document.title = 'Apply for ' + job.title + ' | Coddcore';
         document.getElementById('apply-form').addEventListener('submit', (event) => {
           event.preventDefault();
           const name = document.getElementById('name').value.trim();
