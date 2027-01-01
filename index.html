@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>danielobare Careers Website</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <style>
+    #banner { width: 100%; height: 320px; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="container shadow-sm sticky-top bg-white">
+    <header class="d-flex justify-content-center py-3">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li class="nav-item"><a href="#positions" class="nav-link">Open roles</a></li>
+      </ul>
+    </header>
+  </div>
+  <div class="container">
+    <h1 class="text-center mt-4 mb-4">danielobare Careers</h1>
+    <img src="banner.jpg" class="img-fluid" id="banner" alt="Office facade">
+    <h2 class="text-center mt-4 mb-4">danielobare</h2>
+    <div class="row text-center">
+      <div class="col-md mb-4">K3labs, founded in 2010 by CEO Daniel Obare Nyakundi, is a technology company based in Nairobi, Kenya, with a presence in Geneva, Switzerland. The team works on software, cloud, and data systems.</div>
+      <div class="col-md mb-4">Open roles below come from the careers project described on Coddcore. The Azure site is offline, so this GitHub Pages demo keeps the listings public.</div>
+      <div class="col-md mb-4">Applying here confirms the form in your browser. To store applications, run the Flask app in this repository with SQLite or MySQL.</div>
+    </div>
+    <h2 class="text-center" id="positions">Open Positions</h2>
+    <div id="jobs" class="lead"></div>
+    <footer class="py-3 my-4">
+      <p class="text-center text-muted border-top pt-3">&copy; 2027 danielobare</p>
+    </footer>
+  </div>
+  <script>
+    const root = document.querySelector('script').getAttribute('data-base') || '';
+    fetch('jobs.json')
+      .then((response) => response.json())
+      .then((jobs) => {
+        const list = document.getElementById('jobs');
+        list.innerHTML = jobs.map((job) => `
+          <div class="border-bottom py-4">
+            <h4 style="color:rgb(120,120,120)">${job.title}</h4>
+            <p><b>Location: </b>${job.location}</p>
+            <p><b>Salary: </b>${job.currency} ${Number(job.salary).toLocaleString()}</p>
+            <p><b>Description: </b><br>${job.responsibilities}</p>
+            <p><b>Requirements: </b><br>${job.requirements}</p>
+            <a class="btn btn-outline-primary" href="apply.html?id=${job.id}">Apply</a>
+          </div>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('jobs').textContent = 'Open roles could not be loaded.';
+      });
+  </script>
+</body>
+</html>
